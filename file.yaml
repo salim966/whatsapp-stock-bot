@@ -1,0 +1,15 @@
+services:
+  - type: worker
+    name: whatsapp-stock-bot
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python bot.py"
+    envVars:
+      - key: TWILIO_SID
+        sync: false
+      - key: TWILIO_AUTH
+        sync: false
+      - key: FROM_WHATSAPP
+        value: "whatsapp:+14155238886"
+      - key: TO_WHATSAPP
+        sync: false
